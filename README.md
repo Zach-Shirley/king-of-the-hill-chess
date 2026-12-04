@@ -54,7 +54,12 @@ Copied from the [Foundry chess starter](https://github.com/Zach-Shirley/chess-st
     - **Threats and distance:** the threat finder and the distance count give the right answers.
     - **Bot:** it takes the hill, stops a king that threatens it, and Hard beat Easy in both seeded games, which stayed legal and plain JSON.
   - The starter's perft, rules and bot suites still pass.
-- **Browser:** a headless Playwright run played 1.e3 h6 2.Ke2 h5 3.Kd3. The warning appeared and the four hill squares were highlighted. After 3...g6 4.Kd4, the dialog read "White wins! White's king took the hill", the hill square glowed, and there were no console errors. AI_PLAYTEST_PLACEHOLDER
+- **Browser:** a headless Playwright run played 1.e3 h6 2.Ke2 h5 3.Kd3. The warning appeared and the four hill squares were highlighted. After 3...g6 4.Kd4, the dialog read "White wins! White's king took the hill", the hill square glowed, and there were no console errors.
+- **AI browser tester (Claude Haiku), live site:**
+  - The rules card and credit are present, and the hill warning and win dialog appeared.
+  - With a knight and a pawn covering d4, the king on d3 was not offered d4.
+  - In a Hard bot game, the bot's king walked e8, d7, d6, d5 and won on the hill.
+  - No console errors and no bugs found.
 - **Not tested:** real phones (emulated only), sound on real speakers, installing the app on iOS.
 
 ## Known limitations
