@@ -1,0 +1,85 @@
+# King of the Hill Chess
+
+Chess with a second way to win: march your king onto one of the four centre squares (d4, e4, d5, e5). Checkmate still wins too, so every king walk is a gamble.
+
+**Live:** https://king-of-the-hill-chess.vercel.app
+
+**Status:** Playable v1.0 (2026-12-03): full rules, a bot at three strengths that races for and defends the hill, pass-and-play and offline install.
+
+![White's king one step from the hill, with the warning telling Black to cover it](docs/screenshots/threat.jpg)
+
+## How to play
+
+1. **Normal chess, plus the hill.** The four glowing centre squares are the hill.
+2. **Step your king onto any hill square and you win immediately.** Capturing onto it counts.
+3. **Your king still can't move into check,** so you can only climb when the square isn't attacked. Defend by keeping the centre covered.
+4. **Checkmate also wins.** Stalemate, threefold repetition and the fifty-move rule are draws. Insufficient material isn't, because a lone king can still climb the hill.
+
+The side panel shows how far each king is from the hill. When the player who just moved can take the hill next turn, a warning tells the other side to cover it.
+
+## What it is
+
+- **Full chess rules** (castling, en passant, promotion, check, checkmate) plus the hill win.
+- **A bot that understands the hill.** It wins at once if its king has a safe hill square next to it. It feels a pull toward the centre that grows near the hill and doubles once queens are off. It pays a penalty when the other side threatens the hill, and a larger one for a double threat it can't parry.
+- **Play modes:** vs bot (Easy, Medium, Hard) as either colour, or pass-and-play. Undo, resign, a move list, material counts.
+- **Installable and offline** (web app manifest and service worker). It works at a domain root or under any sub-path (`/play/king-of-the-hill-chess/` in the Foundry Arcade). The game in progress is saved.
+
+## Run it locally
+
+```powershell
+npm install
+npm run dev        # http://127.0.0.1:5173
+npm test           # rules, perft, bot and King of the Hill tests
+npm run build      # type-check and build to dist/ (with the offline service worker)
+```
+
+Build for a sub-path: `npx vite build --base=/play/king-of-the-hill-chess/`.
+
+## How it works
+
+Copied from the [Foundry chess starter](https://github.com/Zach-Shirley/chess-starter). All the rules live in `src/variant/king-of-the-hill.ts`:
+
+- **`outcome`** adds the hill win before the standard results and drops only the insufficient-material draw.
+- **`hillThreats`** finds safe hill squares next to a king. It lifts the king off its square so the king can't shield the target, and it's what the bot and the warning both use.
+- **`evaluate`** teaches the bot the race.
+
+`src/variant/ui.tsx` paints the hill, pulses a square when a king stands on it, and shows the status panel.
+
+## Verification
+
+- **Automated (`npm test`, 122 tests):**
+  - King of the Hill (`tests/king-of-the-hill.test.ts`, 18 tests):
+    - **Wins:** each of the four hill squares wins, for Black too and by capture. The king can't step onto an attacked hill square, other pieces on the hill don't count, and checkmate still wins.
+    - **Draws:** bare kings and king plus knight play on. Stalemate, threefold repetition and the fifty-move rule are draws.
+    - **Threats and distance:** the threat finder and the distance count give the right answers.
+    - **Bot:** it takes the hill, stops a king that threatens it, and Hard beat Easy in both seeded games, which stayed legal and plain JSON.
+  - The starter's perft, rules and bot suites still pass.
+- **Browser:** a headless Playwright run played 1.e3 h6 2.Ke2 h5 3.Kd3. The warning appeared and the four hill squares were highlighted. After 3...g6 4.Kd4, the dialog read "White wins! White's king took the hill", the hill square glowed, and there were no console errors. AI_PLAYTEST_PLACEHOLDER
+- **Not tested:** real phones (emulated only), sound on real speakers, installing the app on iOS.
+
+## Known limitations
+
+- No online multiplayer, clocks or PGN export.
+- The bot is a compact JavaScript search: strong for casual play, nowhere near a dedicated engine.
+
+## Story
+
+Zach is building a family of chess variants for the Foundry Arcade, one repo per variant, each copied from a shared chess starter. King of the Hill is a classic online variant and a quick, aggressive alternative to normal chess. Built in one session on 2026-12-03.
+
+## AI assistance and Zach's role
+
+Built by Claude (Anthropic) coding agents in Zach's Foundry workflow. Zach picked the variant list and set the requirements and publication standard. The agent wrote the variant, tests and docs, and an AI browser tester (Claude Haiku) played the live build.
+
+## Attribution
+
+- **King of the Hill** is a traditional chess variant, best known today from Lichess and the Chess Variants community; it has no single credited inventor. This app is an independent implementation of the common rules (lichess-style: no insufficient-material draw).
+
+- Piece, board and home-screen art are original renders from this repo's three.js studio (`art/`).
+- Fonts: Inter and Unbounded (SIL Open Font License), bundled via Fontsource.
+- Icons: Lucide (ISC License).
+- Bot evaluation tables: Tomasz Michniewski's "Simplified Evaluation Function" (Chess Programming Wiki).
+- Perft reference counts: Chess Programming Wiki, "Perft Results".
+
+## License
+
+None. All rights reserved; source is public to read.

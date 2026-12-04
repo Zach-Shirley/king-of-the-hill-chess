@@ -1,0 +1,25 @@
+{
+  "name": "King of the Hill Chess",
+  "short_name": "King of the Hill",
+  "description": "King of the Hill chess: win by checkmate or by marching your king onto one of the four centre squares. Play a bot or a friend. Works offline.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0a0607",
+  "theme_color": "#0a0607",
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

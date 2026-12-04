@@ -1,0 +1,78 @@
+/* King of the Hill (classes from src/variant/ui.tsx). */
+/* Painted on the square itself (not a pseudo-element) so last-move and selection marks still show. */
+.hill-square {
+  background-image: radial-gradient(circle at 50% 55%, rgba(255, 196, 77, 0.3), rgba(255, 196, 77, 0.07) 72%);
+  box-shadow: inset 0 0 0 1px rgba(255, 196, 77, 0.38);
+}
+
+.hill-taken {
+  background-image: radial-gradient(circle at 50% 55%, rgba(255, 207, 92, 0.75), rgba(255, 196, 77, 0.15) 78%);
+  animation: hill-glow 1.4s ease-in-out infinite;
+}
+
+@keyframes hill-glow {
+  50% {
+    box-shadow: inset 0 0 0 3px rgba(255, 207, 92, 0.85), inset 0 0 22px rgba(255, 196, 77, 0.6);
+  }
+}
+
+.hill-panel {
+  display: grid;
+  gap: 6px;
+  font-size: 0.84rem;
+  line-height: 1.35;
+}
+
+.hill-panel p {
+  margin: 0;
+}
+
+.hill-title {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.hill-title svg {
+  color: #ffc44d;
+}
+
+.hill-line {
+  color: var(--text-soft);
+}
+
+.hill-close strong {
+  color: #ffc44d;
+}
+
+.hill-warning {
+  padding: 8px 10px;
+  font-weight: 600;
+  border: 1px solid rgba(255, 196, 77, 0.5);
+  border-radius: var(--r-md, 10px);
+  background: rgba(255, 196, 77, 0.12);
+  animation: hill-in 0.35s ease-out;
+}
+
+@keyframes hill-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hill-taken,
+  .hill-warning {
+    animation: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .hill-panel {
+    gap: 3px;
+    font-size: 0.8rem;
+  }
+}
