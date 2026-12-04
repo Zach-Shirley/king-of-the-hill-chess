@@ -49,7 +49,7 @@ Copied from the [Foundry chess starter](https://github.com/Zach-Shirley/chess-st
 
 ## Verification
 
-- **Automated (`npm test`, 122 tests):**
+- **Automated (`npm test`, 128 tests):**
   - King of the Hill (`tests/king-of-the-hill.test.ts`, 18 tests):
     - **Wins:** each of the four hill squares wins, for Black too and by capture. The king can't step onto an attacked hill square, other pieces on the hill don't count, and checkmate still wins.
     - **Draws:** bare kings and king plus knight play on. Stalemate, threefold repetition and the fifty-move rule are draws.
@@ -68,6 +68,14 @@ Copied from the [Foundry chess starter](https://github.com/Zach-Shirley/chess-st
   - An AI play-tester (Claude Haiku) found that the panel said "1 step away" even when every hill square beside the king was covered. It now says "the hill is open!" or "the hill is covered", and only an open hill is highlighted.
   - The game-over dialog labels its totals as material.
   - Phone check (360x740 and 390x844): no horizontal overflow, and the board, hill squares and status fit on screen.
+
+- **Polish pass 2 (2026-12-04): move list, undo, rules, sound and animation.**
+  - Earlier moves in the move list are buttons that go back to that position (against a bot, to the start of your turn).
+  - Undo and going back now feed a **Redo** button. Ctrl+Z undoes, Ctrl+Y or Ctrl+Shift+Z redoes, and `?` opens the rules.
+  - The rules open automatically the first time a device starts a game.
+  - New sounds for a game starting and for undo. A ring bursts from the square of a capture, the newest move pops into the list, and moves within one turn are spaced apart.
+  - `src/ui/timeline.ts` holds the undo/redo/go-back logic as pure functions, with 6 tests in `tests/timeline.test.ts`.
+  - A headless browser check of the built app passed with no console errors. It covered the first-game rules overlay (shown once only), Ctrl+Z, Ctrl+Y, the Redo button, clicking an earlier move, `?`, and Undo/Redo against the bot.
 
 ## Known limitations
 
