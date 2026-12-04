@@ -30,10 +30,13 @@ export const VARIANT_UI: VariantUi = {
         </p>
         {PLAYERS.map((player) => {
           const distance = hillDistance(state.board, player);
+          // One step away: say whether a hill square next to the king is actually open.
+          const open = distance === 1 && hillThreats(state, player, std).length > 0;
+          const text =
+            distance === 0 ? "on the hill." : distance === 1 ? (open ? "king is 1 step away, and the hill is open!" : "king is 1 step away, but the hill is covered.") : `king is ${distance} steps away.`;
           return (
-            <p key={player} className={`hill-line ${distance <= 1 ? "hill-close" : ""}`}>
-              <strong>{playerName(player)}:</strong>{" "}
-              {distance === 0 ? "on the hill." : `king is ${distance} step${distance === 1 ? "" : "s"} away.`}
+            <p key={player} className={`hill-line ${open ? "hill-close" : ""}`}>
+              <strong>{playerName(player)}:</strong> {text}
             </p>
           );
         })}

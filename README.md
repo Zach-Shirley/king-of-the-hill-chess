@@ -4,6 +4,8 @@ Chess with a second way to win: march your king onto one of the four centre squa
 
 **Live:** https://king-of-the-hill-chess.vercel.app
 
+**Mirror:** https://zach-shirley.github.io/king-of-the-hill-chess/ (GitHub Pages, built by `.github/workflows/pages.yml` on every push to `main`)
+
 **Status:** Playable v1.0 (2026-12-03): full rules, a bot at three strengths that races for and defends the hill, pass-and-play and offline install.
 
 ![White's king one step from the hill, with the warning telling Black to cover it](docs/screenshots/threat.jpg)
@@ -61,6 +63,11 @@ Copied from the [Foundry chess starter](https://github.com/Zach-Shirley/chess-st
   - In a Hard bot game, the bot's king walked e8, d7, d6, d5 and won on the hill.
   - No console errors and no bugs found.
 - **Not tested:** real phones (emulated only), sound on real speakers, installing the app on iOS.
+
+- **Polish pass (2026-12-04):**
+  - An AI play-tester (Claude Haiku) found that the panel said "1 step away" even when every hill square beside the king was covered. It now says "the hill is open!" or "the hill is covered", and only an open hill is highlighted.
+  - The game-over dialog labels its totals as material.
+  - Phone check (360x740 and 390x844): no horizontal overflow, and the board, hill squares and status fit on screen.
 
 ## Known limitations
 
