@@ -19,6 +19,10 @@ Chess with a second way to win: march your king onto one of the four centre squa
 
 The side panel shows how far each king is from the hill. When the player who just moved can take the hill next turn, a warning tells the other side to cover it.
 
+## Big Hill mode
+
+Pick **Hill: Big** on the home screen to play with a bigger hill: any king reaching one of the 16 squares from c3 to f6 wins. Classic (d4, e4, d5, e5) is the default. The choice applies to new games and is saved in the game state, so saved games keep it. The glowing squares, side panel, rules text and the bot's distance-to-hill evaluation all follow the game's hill.
+
 ## What it is
 
 - **Full chess rules** (castling, en passant, promotion, check, checkmate) plus the hill win.

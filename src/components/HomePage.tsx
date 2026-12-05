@@ -8,7 +8,7 @@ import { BotLevelPicker } from "../ui/BotLevelPicker";
 import { ColorPicker, type ColorChoice } from "../ui/ColorPicker";
 import { RulesDialog, SoundToggle } from "../ui/GameChrome";
 import { Modal } from "../ui/Modal";
-import { TimeControlPicker } from "../ui/clock";
+import { HillPicker, TimeControlPicker } from "../ui/clock";
 import { BotRecordLine } from "../ui/extras";
 
 type HomePageProps = {
@@ -77,6 +77,7 @@ export function HomePage({ onStartLocal, onStartBot, onContinue }: HomePageProps
           </button>
         </div>
 
+        <HillPicker />
         <TimeControlPicker />
 
         <button className="rules-link" type="button" onClick={() => setDialog("rules")}>

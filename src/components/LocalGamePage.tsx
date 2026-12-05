@@ -404,7 +404,7 @@ export function LocalGamePage({ onExit, bot, resume }: LocalGamePageProps) {
               onSquareClick={handleSquareClick}
               pieceBadge={VARIANT_UI.pieceBadge ? (piece, square) => VARIANT_UI.pieceBadge!(view, piece, square) : undefined}
               squareClassName={(square, piece) =>
-                [VARIANT_UI.squareClassName?.(view, square, piece) ?? "", hintClass(square)].join(" ").trim()
+                [VARIANT_UI.squareClassName?.(view, square, piece, state) ?? "", hintClass(square)].join(" ").trim()
               }
               hidden={coverFor !== null}
             />
