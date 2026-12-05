@@ -8,7 +8,8 @@ import { BotLevelPicker } from "../ui/BotLevelPicker";
 import { ColorPicker, type ColorChoice } from "../ui/ColorPicker";
 import { RulesDialog, SoundToggle } from "../ui/GameChrome";
 import { Modal } from "../ui/Modal";
-import { HillPicker, TimeControlPicker } from "../ui/clock";
+import { TimeControlPicker } from "../ui/clock";
+import { HillPicker } from "../variant/HillPicker";
 import { BotRecordLine } from "../ui/extras";
 
 type HomePageProps = {

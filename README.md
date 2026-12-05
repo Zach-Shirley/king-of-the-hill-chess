@@ -53,7 +53,7 @@ Copied from the [Foundry chess starter](https://github.com/Zach-Shirley/chess-st
 
 ## Verification
 
-- **Automated (`npm test`, 133 tests):**
+- **Automated (`npm test`, 137 tests):**
   - King of the Hill (`tests/king-of-the-hill.test.ts`, 18 tests):
     - **Wins:** each of the four hill squares wins, for Black too and by capture. The king can't step onto an attacked hill square, other pieces on the hill don't count, and checkmate still wins.
     - **Draws:** bare kings and king plus knight play on. Stalemate, threefold repetition and the fifty-move rule are draws.
