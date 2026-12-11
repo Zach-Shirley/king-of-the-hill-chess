@@ -15,6 +15,9 @@ await page.goto(url);
 await page.getByRole("button", { name: /Play a Bot/ }).click();
 await page.getByRole("radio", { name: /Hard/ }).click();
 await page.getByRole("button", { name: "Start game" }).click();
+// The first visit opens the rules; close them so they are not taken for the result.
+const gotIt = page.getByRole("button", { name: "Got it" });
+if (await gotIt.waitFor({ timeout: 3000 }).then(() => true, () => false)) await gotIt.click();
 
 let humanMoves = 0;
 for (let turn = 0; turn < 400; turn += 1) {
